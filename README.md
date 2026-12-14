@@ -149,14 +149,7 @@ The simulation uses simple mathematical acceleration fields and numerical integr
 
 You'll need Node.js, npm, and a webcam.
 
-Clone the repository:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/flow-painter.git
-cd flow-painter
-```
-
-Install dependencies:
+Clone the repository and install the dependencies:
 
 ```bash
 npm install
