@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Flow Painter — gesture-controlled mathematical vector fields and particles."
+    />
+    <title>Flow Painter</title>
+  </head>
+  <body>
+    <main id="app" aria-label="Flow Painter camera workspace">
+      <video
+        id="camera-feed"
+        class="camera-feed"
+        autoplay
+        muted
+        playsinline
+        aria-label="Mirrored live camera feed"
+      ></video>
+      <canvas id="simulation-canvas" class="simulation-canvas" aria-hidden="true"></canvas>
+
+      <button
+        id="interaction-diagnostics-toggle"
+        class="diagnostics-toggle"
+        type="button"
+        aria-controls="interaction-diagnostics"
+        aria-expanded="false"
+      >
+        Diagnostics
+      </button>
+
+      <aside
+        id="interaction-diagnostics"
+        class="interaction-diagnostics"
+        aria-label="Interaction diagnostics and calibration"
+        hidden
+      >
+        <p class="eyebrow">Runtime diagnostics</p>
+        <output class="diagnostics-values" data-diagnostics-values></output>
+        <form class="calibration-form">
+          <label
+            >Pinch on <input name="activationRatio" type="number" min="0.01" max="2" step="0.01"
+          /></label>
+          <label
+            >Pinch off <input name="releaseRatio" type="number" min="0.02" max="2" step="0.01"
+          /></label>
+          <label
+            >Activation ms
+            <input name="activationDurationMilliseconds" type="number" min="0" max="2000" step="10"
+          /></label>
+          <label
+            >Release ms
+            <input name="releaseDurationMilliseconds" type="number" min="0" max="2000" step="10"
+          /></label>
+          <label
+            >Creation ms
+            <input
+              name="creationHoldDurationMilliseconds"
+              type="number"
+              min="0"
+              max="2000"
+              step="10"
+          /></label>
+          <button type="submit">Apply calibration</button>
+        </form>
+        <p class="calibration-message" data-calibration-message></p>
+      </aside>
+
+      <section class="status-panel" aria-labelledby="app-title">
+        <p class="eyebrow">Flow Painter</p>
+        <h1 id="app-title">Vector field workspace</h1>
+        <p id="camera-status" class="status-message" role="status" aria-live="polite"></p>
+        <button id="camera-control" class="camera-control" type="button">Start camera</button>
+      </section>
+
+      <aside id="simulation-controls" class="simulation-controls" aria-label="Simulation controls">
+        <div class="simulation-heading">
+          <span>Field controls</span>
+          <output data-vector-readout>0 fields · directional tool</output>
+        </div>
+        <div class="control-row">
+          <button
+            type="button"
+            data-action="select-tool-directional"
+            data-field-tool="directional"
+            aria-pressed="true"
+          >
+            Vector
+          </button>
+          <button
+            type="button"
+            data-action="select-tool-vortex"
+            data-field-tool="vortex"
+            aria-pressed="false"
+          >
+            Vortex
+          </button>
+          <button
+            type="button"
+            data-action="select-tool-attractor"
+            data-field-tool="attractor"
+            aria-pressed="false"
+          >
+            Attractor
+          </button>
+          <button
+            type="button"
+            data-action="select-tool-repulsor"
+            data-field-tool="repulsor"
+            aria-pressed="false"
+          >
+            Repulsor
+          </button>
+        </div>
+        <div class="control-row field-actions">
+          <button type="button" data-action="toggle-pause" aria-pressed="false">Pause</button>
+          <button type="button" data-action="reset">Reset</button>
+          <button
+            type="button"
+            data-action="rotate-counter-clockwise"
+            aria-label="Rotate vector counter-clockwise"
+          >
+            ↺
+          </button>
+          <button type="button" data-action="rotate-clockwise" aria-label="Rotate vector clockwise">
+            ↻
+          </button>
+          <button
+            type="button"
+            data-action="decrease-magnitude"
+            aria-label="Decrease vector magnitude"
+          >
+            −
+          </button>
+          <button
+            type="button"
+            data-action="increase-magnitude"
+            aria-label="Increase vector magnitude"
+          >
+            +
+          </button>
+          <button type="button" data-action="toggle-vector" aria-pressed="true">Fields</button>
+          <button type="button" data-action="toggle-fps" aria-pressed="false">FPS</button>
+          <button type="button" data-action="toggle-hand-debug" aria-pressed="false">
+            Hand debug
+          </button>
+          <button type="button" data-action="load-demo-vector">Load demo</button>
+          <button type="button" data-action="clear-vectors">Clear fields</button>
+          <button type="button" data-action="delete-selected">Delete selected</button>
+          <button type="button" data-action="toggle-vortex-rotation">Flip vortex</button>
+        </div>
+        <div class="control-row field-visualization-controls">
+          <button type="button" data-action="toggle-field-visualization" aria-pressed="false">
+            Acceleration arrows
+          </button>
+          <button
+            type="button"
+            data-action="decrease-field-density"
+            aria-label="Reduce acceleration arrow density"
+          >
+            Density −
+          </button>
+          <button
+            type="button"
+            data-action="increase-field-density"
+            aria-label="Increase acceleration arrow density"
+          >
+            Density +
+          </button>
+          <button
+            type="button"
+            data-action="decrease-field-scale"
+            aria-label="Reduce acceleration arrow display scale"
+          >
+            Scale −
+          </button>
+          <button
+            type="button"
+            data-action="increase-field-scale"
+            aria-label="Increase acceleration arrow display scale"
+          >
+            Scale +
+          </button>
+          <output data-field-visualization-readout>90 px grid · 0.120× scale</output>
+        </div>
+        <p class="tracking-readout" data-tracking-readout role="status" aria-live="polite">
+          Hand tracking is not initialized.
+        </p>
+        <p class="keyboard-hint">
+          Choose a field tool, then drag empty space to create · drag centers to move · drag handles
+          to resize · Delete removes selection · − + adjusts strength
+        </p>
+      </aside>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
