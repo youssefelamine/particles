@@ -26,7 +26,7 @@ There's also an optional visualization of the acceleration field if you want to 
 
 ## Hand Gestures
 
-Flow Painter uses MediaPipe to track your hand through the webcam. Most interactions are controlled by pinching your thumb and index finger together.
+Particles uses MediaPipe to track your hand through the webcam. Most interactions are controlled by pinching your thumb and index finger together.
 
 ### Creating Fields
 
@@ -106,10 +106,10 @@ It was also interesting to experiment with different mathematical fields and see
 
 But after playing around with the finished prototype, I realized something: the mathematics was more interesting than the visuals.
 
-The different fields worked, but watching particles move around wasn't quite as exciting as I'd imagined.
+The different fields worked, but watching particles move around wasn't quite as exciting as I had hoped.
 
 I could keep adding more fields and improving the visuals, but I think there's a more interesting direction to explore.
 
-So I'm leaving Flow Painter here as a fun experiment and moving on to another project that builds on the same general idea.
+So I'm leaving the project here as an experiment and moving on to another project that builds on the same general idea.
 
 
