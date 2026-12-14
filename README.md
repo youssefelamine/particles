@@ -8,8 +8,7 @@ Particles turns your live webcam into an interactive workspace where you can cre
 
 You can draw directional vectors, create vortices, attractors, and repulsors, move them around, and the particles respond to the forces they generate.
 
-
-Flow Painter runs directly in the browser, with your webcam as the background.
+Particles runs directly in the browser, with your webcam as the background.
 
 Using hand gestures, you can create and manipulate four types of fields:
 
@@ -23,6 +22,84 @@ You can move them around, change their strength, adjust their direction or radiu
 The particles respond to the combined acceleration of all active fields.
 
 There's also an optional visualization of the acceleration field if you want to see what's happening mathematically.
+
+## The Mathematics
+
+Particles uses mathematical acceleration fields to influence the motion of particles.
+
+Each field defines an acceleration vector at every point in space. When multiple fields are present, their contributions are added together.
+
+### Directional Vectors
+
+A directional vector applies acceleration in a chosen direction, with its influence decreasing farther from its origin.
+
+$$
+\mathbf{a}(\mathbf{x}) =
+A\hat{\mathbf{d}}
+\exp\left(-\frac{\|\mathbf{x}-\mathbf{p}\|^2}{2\sigma^2}\right)
+$$
+
+Where:
+
+- $A$ is the field strength.
+- $\hat{\mathbf{d}}$ is the unit direction vector.
+- $\mathbf{p}$ is the vector's origin.
+- $\sigma$ controls how quickly its influence decreases with distance.
+
+### Vortices
+
+A vortex applies tangential acceleration around a center, causing nearby particles to curve around it.
+
+$$
+\mathbf{a}(\mathbf{x}) =
+S\exp\left(-\frac{\|\mathbf{r}\|^2}{2\sigma^2}\right)
+\frac{(r_y,-r_x)}{\sqrt{\|\mathbf{r}\|^2+\varepsilon^2}}
+$$
+
+Where $\mathbf{r}=\mathbf{x}-\mathbf{c}$ is the displacement from the vortex center.
+
+Reversing the vortex changes the direction of its tangential acceleration.
+
+### Attractors and Repulsors
+
+Attractors accelerate particles toward their center, while repulsors accelerate them outward.
+
+$$
+\mathbf{a}(\mathbf{x}) =
+\pm S
+\exp\left(-\frac{\|\mathbf{r}\|^2}{2\sigma^2}\right)
+\frac{\mathbf{r}}{\sqrt{\|\mathbf{r}\|^2+\varepsilon^2}}
+$$
+
+The negative sign represents attraction, while the positive sign represents repulsion.
+
+### Combining Fields
+
+When multiple fields overlap, their acceleration contributions are summed:
+
+$$
+\mathbf{a}_{\text{total}}(\mathbf{x}) =
+\sum_{i=1}^{N}\mathbf{a}_i(\mathbf{x})
+$$
+
+The particle simulation uses this resulting acceleration to update velocity and position over time.
+
+### What the Arrows on Screen Mean
+
+Particles includes an optional acceleration-field visualization.
+
+The small arrows displayed across the screen represent the **combined acceleration field** at sampled positions.
+
+- **Arrow direction:** Shows the direction of acceleration at that point.
+- **Arrow length:** Represents acceleration magnitude, scaled for readability.
+- **Overlapping fields:** Can reinforce or cancel one another.
+- **Particle trajectories:** Show how particles move under the field over time.
+
+The arrows represent **acceleration, not velocity or particle trajectories**.
+
+Their displayed lengths are capped for readability, so they should not be interpreted as an unlimited linear representation of acceleration strength.
+
+The simulation uses abstract acceleration fields rather than a physically calibrated model of fluids, gravity, or electromagnetism.
 
 ## Hand Gestures
 
